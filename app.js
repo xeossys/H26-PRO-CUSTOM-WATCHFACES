@@ -1,9 +1,6 @@
-// ============================================================
-// XEOSWFMANAGER — H26 PRO PLUS CONFIGURATION
-// ============================================================
 const GITHUB_USER = "xeossys";
 const GITHUB_REPO = "H26-PRO-CUSTOME-WATCHFACES";
-const RELEASE_TAG = "v1"; // Put all <name>_res files in this Release
+const RELEASE_TAG = "v1";
 
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("searchInput");
@@ -143,7 +140,6 @@ function render() {
             <div class="h26-screen">
               <img class="img-tb" src="${activeUrl}" alt="${displayName} Active" loading="lazy" />
               <img class="img-aod" src="${aodUrl}" alt="${displayName} AOD" loading="lazy" onerror="this.src='${activeUrl}'" />
-              ${item.hasGif ? `<span class="anim-badge">GIF</span>` : ""}
               <div class="h26-glass"></div>
             </div>
           </div>
