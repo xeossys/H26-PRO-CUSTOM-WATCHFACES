@@ -1,0 +1,35 @@
+name: Generate Watchface Manifest
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'previews/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build manifest.json from previews/
+        run: |
+          node -e '
+            const fs = require("fs");
+            const files = fs.existsSync("previews")
+              ? fs.readdirSync("previews").filter(f => !f.startsWith(".")).map(name => ({ name }))
+              : [];
+            fs.writeFileSync("manifest.json", JSON.stringify(files, null, 2));
+          '
+
+      - name: Commit updated manifest.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git diff --cached --quiet || git commit -m "Auto-update watchface manifest"
+          git push
