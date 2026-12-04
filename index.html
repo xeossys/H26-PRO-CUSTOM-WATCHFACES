@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XeosWFManager — H26 Pro Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="3.5" />
+            <path d="M9 1v2M15 1v2M9 21v2M15 21v2" />
+          </svg>
+        </div>
+        <div class="brand-title">
+          XeosWFManager
+          <span class="device-pill">H26 Pro Plus</span>
+        </div>
+      </div>
+
+      <div class="nav-meta">
+        <span class="spec-tag"><span class="status-dot"></span>2.06" AMOLED &bull; 410&times;502</span>
+        <span class="spec-tag" id="countBadge">0 Faces</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>H26 Pro Plus Watchface Repository</h1>
+        <p>Curated resource packages formatted for the 410&times;502 AMOLED display. Inspect Active and Always-On Display states before downloading.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Filter by watchface name..." />
+        </div>
+
+        <div class="global-mode-bar" role="group" aria-label="Global display mode">
+          <button class="global-mode-btn active" data-global-mode="tb">All Active</button>
+          <button class="global-mode-btn" data-global-mode="aod">All AOD</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="gallery"></section>
+  </main>
+
+  <!-- Quick-Inspect Modal -->
+  <div class="modal-backdrop" id="inspectModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close preview">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="h26-chassis modal-chassis">
+        <span class="h26-crown"></span>
+        <span class="h26-side-btn"></span>
+        <div class="h26-bezel">
+          <div class="h26-screen">
+            <img id="modalImg" src="" alt="" />
+            <div class="h26-glass"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="card-title modal-title" id="modalTitle"></h3>
+      <p class="card-file modal-file" id="modalFile"></p>
+
+      <a class="dl-btn" id="modalDownload" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download Resource Package
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>XeosWFManager &mdash; H26 Pro Plus Edition</span>
+    <span>Native 410&times;502 &bull; Direct <code>_res</code> Distribution</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
