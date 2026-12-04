@@ -1,6 +1,7 @@
+
 const GITHUB_USER = "xeossys";
-const GITHUB_REPO = "H26-PRO-CUSTOME-WATCHFACES";
-const RELEASE_TAG = "v1";
+const GITHUB_REPO = "H26-PRO-CUSTOM-WATCHFACES";
+const RELEASE_TAG = "v1"; 
 
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("searchInput");
