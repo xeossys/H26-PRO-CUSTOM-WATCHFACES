@@ -7,6 +7,10 @@ on:
       - 'previews/**'
   workflow_dispatch:
 
+concurrency:
+  group: manifest-build
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
