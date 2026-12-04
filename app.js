@@ -1,15 +1,8 @@
-// ============================================================
-// XEOSWFMANAGER — H26 PRO PLUS CONFIGURATION (STANDALONE)
-// ============================================================
+
 const GITHUB_USER = "xeossys";
-const REPO_CANDIDATES = [
-  window.location.pathname.split("/").filter(Boolean)[0],
-  "H26-PRO-CUSTOM-WATCHFACES",
-  "H26-PRO-CUSTOME-WATCHFACES"
-].filter(Boolean);
+const pathRepo = window.location.pathname.split("/").filter(Boolean)[0];
+const GITHUB_REPO = pathRepo || "H26-PRO-CUSTOM-WATCHFACES";
 const RELEASE_TAG = "v1";
-const CACHE_KEY = "xeos_wf_files_cache_v1";
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("searchInput");
@@ -23,7 +16,6 @@ const modalFile = document.getElementById("modalFile");
 const modalDownload = document.getElementById("modalDownload");
 const modalClose = document.getElementById("modalClose");
 
-let activeRepo = REPO_CANDIDATES[0];
 let watchfaceItems = [];
 let globalMode = "tb";
 
@@ -69,57 +61,16 @@ function buildItemsFromFiles(files) {
   return Array.from(idMap.values());
 }
 
-async function fetchRepoFiles() {
-  // 1. Check fresh browser cache first
-  try {
-    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-    if (cached && Date.now() - cached.time < CACHE_TTL_MS && Array.isArray(cached.files)) {
-      activeRepo = cached.repo || activeRepo;
-      return cached.files;
-    }
-  } catch (_) {}
-
-  // 2. Try candidate repository spellings
-  const uniqueRepos = [...new Set(REPO_CANDIDATES)];
-  let lastStatus = 0;
-
-  for (const repo of uniqueRepos) {
-    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${repo}/contents/previews`);
-    lastStatus = res.status;
-    if (res.ok) {
-      const files = await res.json();
-      activeRepo = repo;
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
-          time: Date.now(),
-          repo,
-          files: files.map(f => ({ name: f.name }))
-        }));
-      } catch (_) {}
-      return files;
-    }
-    if (res.status === 403) break; // Stop trying if rate-limited
-  }
-
-  // 3. Fallback to stale cache if GitHub rate-limited
-  try {
-    const stale = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-    if (stale && Array.isArray(stale.files)) {
-      activeRepo = stale.repo || activeRepo;
-      return stale.files;
-    }
-  } catch (_) {}
-
-  if (lastStatus === 403) {
-    throw new Error("GitHub API rate limit reached (60/hr). Wait ~15 minutes and reload.");
-  }
-  throw new Error(`Could not find previews/ folder (HTTP ${lastStatus}).`);
-}
-
 async function loadWatchfaces() {
   renderSkeletons();
   try {
-    const files = await fetchRepoFiles();
+    // Reads directly from your static GitHub Pages CDN — zero API rate limits
+    const res = await fetch(`./manifest.json?t=${Date.now()}`);
+    if (!res.ok) {
+      throw new Error("Waiting for manifest.json to build. Check the Actions tab in your repo.");
+    }
+
+    const files = await res.json();
     watchfaceItems = buildItemsFromFiles(files);
     countBadge.textContent = `${watchfaceItems.length} ${watchfaceItems.length === 1 ? "Face" : "Faces"}`;
     render();
@@ -137,7 +88,7 @@ function openInspect(item, currentView) {
   const resFilename = getResFilename(item.id);
   const activeUrl = getActivePreviewUrl(item);
   const imgUrl = currentView === "aod" ? `./previews/${item.id}aod.png` : activeUrl;
-  const resUrl = `https://github.com/${GITHUB_USER}/${activeRepo}/releases/download/${RELEASE_TAG}/${resFilename}`;
+  const resUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${resFilename}`;
 
   modalImg.src = imgUrl;
   modalImg.alt = displayName;
@@ -182,7 +133,7 @@ function render() {
     const resFilename = getResFilename(item.id);
     const activeUrl = getActivePreviewUrl(item);
     const aodUrl = `./previews/${item.id}aod.png`;
-    const resUrl = `https://github.com/${GITHUB_USER}/${activeRepo}/releases/download/${RELEASE_TAG}/${resFilename}`;
+    const resUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${resFilename}`;
 
     const card = document.createElement("article");
     card.className = "card";
