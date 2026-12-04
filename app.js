@@ -1,7 +1,9 @@
-
+// ============================================================
+// XEOSWFMANAGER — H26 PRO PLUS CONFIGURATION
+// ============================================================
 const GITHUB_USER = "xeossys";
 const GITHUB_REPO = "H26-PRO-CUSTOM-WATCHFACES";
-const RELEASE_TAG = "v1"; 
+const RELEASE_TAG = "v1"; // Put all <name>_res files in this Release
 
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("searchInput");
@@ -17,6 +19,14 @@ const modalClose = document.getElementById("modalClose");
 
 let watchfaceItems = []; // { id, hasGif }
 let globalMode = "tb";
+
+function getResFilename(id) {
+  return id.toLowerCase().endsWith("_res") ? id : `${id}_res`;
+}
+
+function getCleanTitle(id) {
+  return id.replace(/_res$/i, "").replace(/[-_]/g, " ");
+}
 
 function renderSkeletons(count = 8) {
   gallery.innerHTML = Array.from({ length: count }).map(() => `
@@ -38,10 +48,7 @@ async function loadWatchfaces() {
     if (!res.ok) throw new Error("Repository folder unavailable");
     const files = await res.json();
 
-    // Build a lookup set of all filenames in previews/ (lowercase)
     const fileSet = new Set(files.map(f => f.name.toLowerCase()));
-
-    // Detect every watchface via <name>tb.png (or standalone <name>.gif)
     const idMap = new Map();
 
     files.forEach(f => {
@@ -78,15 +85,16 @@ function getActivePreviewUrl(item) {
 }
 
 function openInspect(item, currentView) {
-  const displayName = item.id.replace(/[-_]/g, " ");
+  const displayName = getCleanTitle(item.id);
+  const resFilename = getResFilename(item.id);
   const activeUrl = getActivePreviewUrl(item);
   const imgUrl = currentView === "aod" ? `./previews/${item.id}aod.png` : activeUrl;
-  const resUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${item.id}_res`;
+  const resUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${resFilename}`;
 
   modalImg.src = imgUrl;
   modalImg.alt = displayName;
   modalTitle.textContent = displayName;
-  modalFile.textContent = `${item.id}_res • ${
+  modalFile.textContent = `${resFilename} • ${
     currentView === "aod"
       ? "AOD Preview"
       : item.hasGif
@@ -122,10 +130,11 @@ function render() {
   }
 
   filtered.forEach((item, index) => {
-    const displayName = item.id.replace(/[-_]/g, " ");
+    const displayName = getCleanTitle(item.id);
+    const resFilename = getResFilename(item.id);
     const activeUrl = getActivePreviewUrl(item);
     const aodUrl = `./previews/${item.id}aod.png`;
-    const resUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${item.id}_res`;
+    const resUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${resFilename}`;
 
     const card = document.createElement("article");
     card.className = "card";
@@ -155,7 +164,7 @@ function render() {
 
       <div class="card-info">
         <h2 class="card-title">${displayName}</h2>
-        <p class="card-file">${item.id}_res${item.hasGif ? " &bull; Animated" : ""}</p>
+        <p class="card-file">${resFilename}${item.hasGif ? " &bull; Animated" : ""}</p>
       </div>
 
       <a class="dl-btn" href="${resUrl}">
