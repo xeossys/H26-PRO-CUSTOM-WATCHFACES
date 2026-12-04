@@ -4,7 +4,9 @@
 
 **Custom Watchface Collection for the H26 Pro Plus Smartwatch (410×502 AMOLED)**
 
-[**Browse & Download Watchfaces →**](https://winter-mode-1ce3.jjunivas.workers.dev/)
+[![Launch Storefront](https://img.shields.io/badge/Browse_Watchfaces-Live_Gallery-18181b?style=for-the-badge)](https://xeoswfmanager-h26-pro-plus.jjunivas.workers.dev/)
+
+[**Open XEOSWFMANAGER Watchface Gallery →**](https://xeoswfmanager-h26-pro-plus.jjunivas.workers.dev/)
 
 </div>
 
@@ -12,11 +14,11 @@
 
 ## About
 
-A curated collection of custom watchfaces designed specifically for the **H26 Pro Plus** (`410×502` AMOLED display). Preview both the **Active** screen and **Always-On Display (AOD)** states online before downloading your favorite watchface packages.
+A curated collection of custom watchfaces crafted for the **H26 Pro Plus** (`410×502` AMOLED display). Preview both the **Active** screen and **Always-On Display (AOD)** states online before downloading your favorite watchface packages.
 
 ### Features
-- **Interactive Preview Gallery:** Switch between **Active** and **AOD** states on any watchface card or inspect designs up close before downloading.
-- **Animated Watchface Support:** Live GIF previews for animated watchface designs.
+- **Interactive Preview Gallery:** Toggle between **Active** and **AOD** states on any watchface card or inspect designs up close before downloading.
+- **Animated Watchface Support:** Live animated previews for dynamic watchface designs.
 - **Instant Search:** Filter the catalog by watchface name in real time.
 - **Direct `.res` Downloads:** One-click download for ready-to-install watchface resource packages.
 
@@ -24,7 +26,7 @@ A curated collection of custom watchfaces designed specifically for the **H26 Pr
 
 ## How to Install a Watchface
 
-1. Open the [**XEOSWFMANAGER Watchface Gallery**](https://winter-mode-1ce3.jjunivas.workers.dev/).
+1. Open the [**XEOSWFMANAGER Watchface Gallery**](https://xeoswfmanager-h26-pro-plus.jjunivas.workers.dev/).
 2. Search or browse the collection and toggle **Active / AOD** to check how the face looks in both modes.
 3. Click **Download** on the watchface you want to save its `_res` package file.
 4. Transfer and install the downloaded `.res` file onto your **H26 Pro Plus** smartwatch using your watchface sync app or flashing tool.
