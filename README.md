@@ -4,7 +4,7 @@
 
 **Custom Watchface Collection for the H26 Pro Plus Smartwatch (410×502 AMOLED)**
 
-[**Browse & Download Watchfaces →**](https://xeossys.github.io/H26-PRO-CUSTOM-WATCHFACES/)
+[**Browse & Download Watchfaces →**](https://winter-mode-1ce3.jjunivas.workers.dev/)
 
 </div>
 
@@ -24,7 +24,7 @@ A curated collection of custom watchfaces designed specifically for the **H26 Pr
 
 ## How to Install a Watchface
 
-1. Open the [**XEOSWFMANAGER Watchface Gallery**](https://xeossys.github.io/H26-PRO-CUSTOM-WATCHFACES/).
+1. Open the [**XEOSWFMANAGER Watchface Gallery**](https://winter-mode-1ce3.jjunivas.workers.dev/).
 2. Search or browse the collection and toggle **Active / AOD** to check how the face looks in both modes.
 3. Click **Download** on the watchface you want to save its `_res` package file.
 4. Transfer and install the downloaded `.res` file onto your **H26 Pro Plus** smartwatch using your watchface sync app or flashing tool.
